@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('documents', function (Blueprint $table) {
             $table->id();
+            $table->morphs('documentable');
+            $table->string('name');
+            $table->string('alt_name');
+            $table->string('path');
             $table->timestamps();
         });
     }
