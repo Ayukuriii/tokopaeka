@@ -35,4 +35,37 @@ class Cart extends Model
     {
         return $this->hasMany(CartItem::class);
     }
+
+    /**
+     * Get or create cart for user.
+     *
+     * @param int $userId
+     * @return Cart
+     */
+    public static function getOrCreateCart($userId)
+    {
+        return static::firstOrCreate(['user_id' => $userId]);
+    }
+
+    /**
+     * Calculate total price of cart.
+     *
+     * @return float
+     */
+    public function getTotalAttribute()
+    {
+        return $this->cartItems->sum(function ($item) {
+            return $item->quantity * $item->price;
+        });
+    }
+
+    /**
+     * Get total items count.
+     *
+     * @return int
+     */
+    public function getTotalItemsAttribute()
+    {
+        return $this->cartItems->sum('quantity');
+    }
 }

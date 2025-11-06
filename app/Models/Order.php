@@ -11,6 +11,7 @@ class Order extends Model
         'order_number',
         'status',
         'payment_method',
+        'snap_token',
         'subtotal',
         'total_price',
     ];
@@ -39,5 +40,25 @@ class Order extends Model
     public function orderItems()
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    /**
+     * Has many Midtrans transactions.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function midtransTransactions()
+    {
+        return $this->hasMany(MidtransTransaction::class);
+    }
+
+    /**
+     * Get latest Midtrans transaction.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function latestMidtransTransaction()
+    {
+        return $this->hasOne(MidtransTransaction::class)->latestOfMany();
     }
 }
